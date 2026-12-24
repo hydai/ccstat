@@ -1,6 +1,6 @@
-# Contributing to ccusage
+# Contributing to ccstat
 
-Thank you for your interest in contributing to ccusage! This document provides guidelines and instructions for contributing to the project.
+Thank you for your interest in contributing to ccstat! This guide covers local development, testing, and pull requests.
 
 ## Code of Conduct
 
@@ -8,15 +8,15 @@ By participating in this project, you agree to abide by our code of conduct: be 
 
 ## Getting Started
 
-1. Fork the repository on GitHub
+1. Fork [hydai/ccstat](https://github.com/hydai/ccstat) on GitHub.
 2. Clone your fork locally:
    ```bash
-   git clone https://github.com/yourusername/ccusage.git
-   cd ccusage
+   git clone https://github.com/yourusername/ccstat.git
+   cd ccstat
    ```
 3. Add the upstream remote:
    ```bash
-   git remote add upstream https://github.com/originalrepo/ccusage.git
+   git remote add upstream https://github.com/hydai/ccstat.git
    ```
 4. Create a feature branch:
    ```bash
@@ -27,7 +27,7 @@ By participating in this project, you agree to abide by our code of conduct: be 
 
 ### Prerequisites
 
-- Rust 1.75.0 or later
+- Current stable Rust with edition 2024 support
 - Cargo (comes with Rust)
 - Git
 
@@ -48,7 +48,7 @@ cargo run -- daily
 
 ```bash
 # Run all tests
-cargo test
+cargo test --workspace
 
 # Run tests with output
 cargo test -- --nocapture
@@ -81,23 +81,22 @@ cargo fmt && cargo clippy -- -D warnings && cargo test
 ## Project Structure
 
 ```
-ccusage/
-├── src/
-│   ├── main.rs          # CLI entry point
-│   ├── lib.rs           # Library root
-│   ├── error.rs         # Error types
-│   ├── types.rs         # Domain types
-│   ├── data_loader.rs   # JSONL file loading
-│   ├── pricing_fetcher.rs # Pricing data
-│   ├── cost_calculator.rs # Cost calculations
-│   ├── aggregation.rs   # Data aggregation
-│   ├── cli.rs           # CLI parsing
-│   └── output.rs        # Output formatting
-├── tests/               # Integration tests
-├── benches/             # Benchmarks
-├── examples/            # Example usage
-└── embedded/            # Embedded data files
+ccstat/
+├── src/                       # CLI, aggregation, live monitoring, and statusline
+├── crates/
+│   ├── ccstat-core/           # Shared types, filters, and errors
+│   ├── ccstat-pricing/        # Pricing data and cost calculations
+│   ├── ccstat-provider-*/     # Usage data loaders
+│   ├── ccstat-terminal/       # Report formatting and live dashboard
+│   └── ccstat-mcp/            # MCP server stub
+├── tests/                     # Integration tests
+├── benches/                   # Benchmarks
+└── examples/                  # Library examples
 ```
+
+Each published crate ships a copy of the root `LICENSE`. When adding a crate
+or updating the notices, copy `LICENSE` into each affected crate directory.
+Run `scripts/check-package-licenses.sh` from a clean checkout to verify the packaged files.
 
 ## Making Changes
 
@@ -147,7 +146,7 @@ Closes #123
 1. **Update your fork**:
    ```bash
    git fetch upstream
-   git rebase upstream/main
+   git rebase upstream/master
    ```
 
 2. **Make your changes**:
@@ -222,11 +221,12 @@ Place integration tests in `tests/` directory:
 
 ```rust
 // tests/integration_test.rs
-use ccusage::*;
+use ccstat::TokenCounts;
 
 #[test]
-fn test_end_to_end_workflow() {
-    // Test implementation
+fn test_token_total() {
+    let tokens = TokenCounts::new(100, 20, 10, 5);
+    assert_eq!(tokens.total(), 135);
 }
 ```
 
@@ -267,7 +267,7 @@ Document all public items:
 ///
 /// # Errors
 ///
-/// Returns `CcusageError::UnknownModel` if the model pricing is not found
+/// Returns `CcstatError::UnknownModel` if the model pricing is not found
 pub async fn calculate_cost(
     &self,
     tokens: &TokenCounts,
@@ -307,4 +307,4 @@ Contributors will be recognized in:
 - Release notes
 - GitHub contributors page
 
-Thank you for contributing to ccusage!
+Thank you for contributing to ccstat!

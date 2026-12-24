@@ -28,6 +28,9 @@ This document outlines the release process for ccstat.
 - [ ] Windows (x86_64)
 
 ### Documentation
+- [ ] Run `scripts/check-package-licenses.sh` to verify each crate includes the complete workspace `LICENSE`.
+- [ ] Check that each release archive includes `LICENSE` next to the binary and that `ccstat --license` prints the same text.
+- [ ] Verify the image includes `/usr/local/share/licenses/ccstat/LICENSE`.
 - [ ] README.md is up to date
 - [ ] USAGE.md covers all features
 - [ ] ARCHITECTURE.md reflects current design

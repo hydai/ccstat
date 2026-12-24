@@ -1,5 +1,5 @@
 # Multi-stage Dockerfile for ccstat
-# Builds a minimal container with just the ccstat binary
+# Builds a minimal container with the ccstat binary and license
 
 # Build stage
 FROM rust:1.93-alpine AS builder
@@ -31,6 +31,7 @@ RUN addgroup -g 1000 ccstat && \
 
 # Copy binary from builder
 COPY --from=builder /app/target/release/ccstat /usr/local/bin/ccstat
+COPY LICENSE /usr/local/share/licenses/ccstat/LICENSE
 
 # Set up data directory
 RUN mkdir -p /data && chown ccstat:ccstat /data

@@ -410,7 +410,7 @@ pub struct RawJsonlEntry {
     /// Pre-calculated cost in USD (snake_case for compatibility)
     #[serde(rename = "cost_usd", default)]
     pub cost_usd: Option<f64>,
-    /// Pre-calculated cost in USD (camelCase as per ccusage spec)
+    /// Pre-calculated cost in USD, compatible with ccusage's `costUSD` field.
     #[serde(rename = "costUSD", default)]
     pub cost_usd_camel: Option<f64>,
     /// Request ID (used for deduplication)
@@ -524,7 +524,7 @@ impl UsageEntry {
             // Don't fail - continue processing with the session ID as-is
         }
 
-        // Use either cost_usd or costUSD, preferring costUSD (ccusage format)
+        // Prefer `costUSD` when both spellings are present.
         let total_cost = raw.cost_usd_camel.or(raw.cost_usd);
 
         Some(Self {

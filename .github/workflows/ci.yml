@@ -7,6 +7,8 @@ on:
       - 'src/**'
       - 'crates/**'
       - 'Cargo.*'
+      - 'LICENSE'
+      - 'scripts/check-package-licenses.sh'
       - '.github/workflows/ci.yml'
   pull_request:
     branches: [ main, master ]
@@ -14,6 +16,8 @@ on:
       - 'src/**'
       - 'crates/**'
       - 'Cargo.*'
+      - 'LICENSE'
+      - 'scripts/check-package-licenses.sh'
       - '.github/workflows/ci.yml'
   workflow_dispatch:
 
@@ -62,6 +66,10 @@ jobs:
         key: ${{ runner.os }}-cargo-build-${{ hashFiles('**/Cargo.lock') }}
         restore-keys: |
           ${{ runner.os }}-cargo-build-
+
+    - name: Verify licenses in packaged crates
+      if: matrix.os == 'ubuntu-latest'
+      run: scripts/check-package-licenses.sh
 
     - name: Build
       run: cargo build --verbose
@@ -201,11 +209,17 @@ jobs:
     - name: Build release binary
       run: cargo build --release --target ${{ matrix.target }}
 
+    - name: Stage license with binary
+      shell: bash
+      run: cp LICENSE target/${{ matrix.target }}/release/
+
     - name: Upload artifacts
       uses: actions/upload-artifact@v6
       with:
         name: ccstat-${{ matrix.target }}
-        path: target/${{ matrix.target }}/release/${{ matrix.binary_name }}
+        path: |
+          target/${{ matrix.target }}/release/${{ matrix.binary_name }}
+          target/${{ matrix.target }}/release/LICENSE
 
   benchmarks:
     name: Run Benchmarks

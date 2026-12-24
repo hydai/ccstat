@@ -15,6 +15,20 @@ use futures::StreamExt;
 use std::sync::Arc;
 use tempfile::TempDir;
 
+#[test]
+fn license_prints_the_complete_notice_without_usage_data() {
+    let dir = TempDir::new().unwrap();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_ccstat"))
+        .current_dir(dir.path())
+        .arg("--license")
+        .output()
+        .unwrap();
+
+    assert!(output.status.success());
+    assert!(output.stderr.is_empty());
+    assert_eq!(output.stdout, include_bytes!("../LICENSE"));
+}
+
 /// Helper to create a test DataLoader with sample JSONL files
 async fn create_test_data_loader() -> Option<(DataLoader, TempDir)> {
     // Generate diverse test data using common utilities
