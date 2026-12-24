@@ -9,7 +9,10 @@ Analyze AI coding tool usage data from local log files.
 
 ccstat is a high-performance Rust CLI tool that processes usage logs from multiple AI coding tools (Claude, Codex, OpenCode, Amp, Pi), calculates costs using LiteLLM pricing data, and provides various reporting views including daily, weekly, monthly, session-based, and 5-hour billing block reports.
 
-This project is inspired by [ccusage](https://github.com/ryoppippi/ccusage) and is a Rust reimplementation (RIIR - Rewrite It In Rust) of the original TypeScript tool, offering:
+ccstat is a Rust reimplementation of [ccusage](https://github.com/ccusage/ccusage), the TypeScript tool created by [ryoppippi](https://github.com/ryoppippi).
+
+The Rust implementation offers the following benefits.
+
 - 50-70% reduction in memory usage
 - 2-3x faster processing speed
 - Zero memory leaks through RAII
@@ -642,10 +645,11 @@ RUST_LOG=ccstat=debug ccstat daily
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
+ccstat and [ccusage](https://github.com/ccusage/ccusage) are distributed under the MIT License.
+See [LICENSE](LICENSE) for both copyright notices and the full terms, or run `ccstat --license`.
 
 ## Acknowledgments
 
-- [ccusage](https://github.com/ryoppippi/ccusage) - The original TypeScript implementation that inspired this project
+- [ryoppippi](https://github.com/ryoppippi) for creating [ccusage](https://github.com/ccusage/ccusage)
 - LiteLLM for model pricing data
 - Claude by Anthropic for the usage data format

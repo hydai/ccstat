@@ -20,7 +20,7 @@ use ccstat::{
     timezone::TimezoneConfig,
 };
 use chrono::Datelike;
-use clap::Parser;
+use clap::{CommandFactory, FromArgMatches};
 use std::sync::Arc;
 use tracing::info;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
@@ -76,7 +76,15 @@ fn show_progress(cli: &Cli) -> bool {
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let cli = Cli::parse();
+    // Keep the notice available even when only the executable is installed.
+    let mut command = Cli::command()
+        .arg(clap::arg!(--license "Print the MIT license and copyright notices").exclusive(true));
+    let mut matches = command.get_matches_mut();
+    if matches.get_flag("license") {
+        print!("{}", include_str!("../LICENSE"));
+        return Ok(());
+    }
+    let cli = Cli::from_arg_matches_mut(&mut matches).unwrap_or_else(|err| err.exit());
 
     // Skip logging for statusline (it writes to stdout and must be fast)
     if !is_statusline_command(&cli.command) {
@@ -92,8 +100,7 @@ async fn main() -> Result<()> {
     match &cli.command {
         // No command → show help
         None => {
-            use clap::CommandFactory;
-            Cli::command().print_help()?;
+            command.print_help()?;
             println!();
             return Ok(());
         }

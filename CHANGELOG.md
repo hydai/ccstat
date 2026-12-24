@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Include ccusage's copyright notice and the full MIT license in every crate, release archive, and container image. Run `ccstat --license` to read them from the installed binary.
+- Correct the project name and repository links in the contributor and benchmark guides.
+
 ## [0.6.2] - 2026-02-21
 
 ### Fixed

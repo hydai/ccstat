@@ -1,6 +1,6 @@
-# ccusage Performance Benchmarks
+# ccstat Performance Benchmarks
 
-This directory contains performance benchmarks for the ccusage library.
+This directory contains performance benchmarks for the ccstat library.
 
 ## Running Benchmarks
 
